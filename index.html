@@ -746,11 +746,12 @@
   </script>
 
   <script type="module">
-    // Visitor total from GoatCounter, read from the same site the counting script below reports to.
+    // Visitors of this page from GoatCounter, read from the same site the counting script below reports to.
+    // Not /counter/TOTAL.json: that site also counts the HPC-conferences page.
     // The line stays hidden if GoatCounter is blocked or unreachable.
     const endpoint = document.querySelector("script[data-goatcounter]").dataset.goatcounter;
     try {
-      const response = await fetch(new URL("/counter/TOTAL.json", endpoint));
+      const response = await fetch(new URL("/counter/howmuchcaffeine.json", endpoint));
       if (response.ok) {
         const { count } = await response.json();
         const footer = document.getElementById("visitors");
